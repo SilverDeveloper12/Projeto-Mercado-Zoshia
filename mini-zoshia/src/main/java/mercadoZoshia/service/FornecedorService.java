@@ -3,6 +3,7 @@ package mercadoZoshia.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import mercadoZoshia.exceptions.ItemNaoEncontradoException;
 import mercadoZoshia.exceptions.ValidacaoException;
@@ -10,38 +11,43 @@ import mercadoZoshia.model.Fornecedor;
 
 public class FornecedorService {
 
-    private final List<Fornecedor> lista = new ArrayList<>();
+    private final List<Fornecedor> fornecedores = new ArrayList<>();
 
-    // CADASTRAR FORNECEDOR
-    public void adicionar(Fornecedor item) throws ValidacaoException {
+    // ADICIONAR FORNECEDOR
+    public void adicionar(Fornecedor fornecedor)
+            throws ValidacaoException {
 
-        if (item == null) {
+        if (fornecedor == null) {
             throw new ValidacaoException("Fornecedor inválido.");
         }
 
-        for (Fornecedor f : lista) {
-            if (f.getId() == item.getId()) {
+        for (Fornecedor cadastrado : fornecedores) {
+
+            if (cadastrado.getId() == fornecedor.getId()) {
+
                 throw new ValidacaoException(
-                        "Já existe um fornecedor com esse ID."
+                        "Já existe um fornecedor com o ID "
+                                + fornecedor.getId() + "."
                 );
             }
         }
 
-        lista.add(item);
+        fornecedores.add(fornecedor);
     }
 
     // LISTAR FORNECEDORES
     public List<Fornecedor> listar() {
-        return new ArrayList<>(lista);
+        return new ArrayList<>(fornecedores);
     }
 
     // BUSCAR POR ID
     public Fornecedor buscarPorId(int id)
             throws ItemNaoEncontradoException {
 
-        for (Fornecedor f : lista) {
-            if (f.getId() == id) {
-                return f;
+        for (Fornecedor fornecedor : fornecedores) {
+
+            if (fornecedor.getId() == id) {
+                return fornecedor;
             }
         }
 
@@ -55,10 +61,18 @@ public class FornecedorService {
 
         List<Fornecedor> encontrados = new ArrayList<>();
 
-        for (Fornecedor f : lista) {
-            if (f.getNome().toLowerCase()
-                    .contains(nome.toLowerCase())) {
-                encontrados.add(f);
+        if (nome == null || nome.trim().isEmpty()) {
+            return encontrados;
+        }
+
+        String termo = nome.trim().toLowerCase(Locale.ROOT);
+
+        for (Fornecedor fornecedor : fornecedores) {
+
+            if (fornecedor.getNome()
+                    .toLowerCase(Locale.ROOT).contains(termo)) {
+
+                encontrados.add(fornecedor);
             }
         }
 
@@ -70,19 +84,21 @@ public class FornecedorService {
                        String email, String cnpj)
             throws ItemNaoEncontradoException, ValidacaoException {
 
-        Fornecedor f = buscarPorId(id);
+        Fornecedor fornecedor = buscarPorId(id);
 
-        f.setNome(nome);
-        f.setTelefone(telefone);
-        f.setEmail(email);
-        f.setCnpj(cnpj);
+        // Valida os dados antes de modificar o fornecedor.
+        new Fornecedor(id, nome, telefone, email, cnpj);
+
+        fornecedor.setNome(nome);
+        fornecedor.setTelefone(telefone);
+        fornecedor.setEmail(email);
+        fornecedor.setCnpj(cnpj);
     }
 
     // ATIVAR OU INATIVAR FORNECEDOR
     public void alterarStatus(int id, boolean ativo)
             throws ItemNaoEncontradoException {
 
-        Fornecedor f = buscarPorId(id);
-        f.setAtivo(ativo);
+        buscarPorId(id).setAtivo(ativo);
     }
 }

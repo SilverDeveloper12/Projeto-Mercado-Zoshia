@@ -1,13 +1,13 @@
-import mercadoZoshia.menu.MenuEstoque;
-import mercadoZoshia.menu.MenuFinanceiro;
-import mercadoZoshia.menu.MenuPrincipal;
-import mercadoZoshia.menu.MenuVendas;
+import mercadoZoshia.menu.*;
 import mercadoZoshia.service.EstoqueService;
 import mercadoZoshia.service.FinanceiroService;
 import mercadoZoshia.service.FornecedorService;
 import mercadoZoshia.service.FuncionarioService;
 import mercadoZoshia.service.ProdutoService;
 import mercadoZoshia.service.VendaService;
+import mercadoZoshia.menu.MenuProdutos;
+import mercadoZoshia.menu.MenuFornecedores;
+import mercadoZoshia.menu.MenuFuncionarios;
 
 public class Main {
 

@@ -3,6 +3,7 @@ package mercadoZoshia.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import mercadoZoshia.exceptions.ItemNaoEncontradoException;
 import mercadoZoshia.exceptions.ValidacaoException;
@@ -10,38 +11,43 @@ import mercadoZoshia.model.Funcionario;
 
 public class FuncionarioService {
 
-    private final List<Funcionario> lista = new ArrayList<>();
+    private final List<Funcionario> funcionarios = new ArrayList<>();
 
-    // CADASTRAR FUNCIONÁRIO
-    public void adicionar(Funcionario item) throws ValidacaoException {
+    // ADICIONAR FUNCIONÁRIO
+    public void adicionar(Funcionario funcionario)
+            throws ValidacaoException {
 
-        if (item == null) {
+        if (funcionario == null) {
             throw new ValidacaoException("Funcionário inválido.");
         }
 
-        for (Funcionario f : lista) {
-            if (f.getId() == item.getId()) {
+        for (Funcionario cadastrado : funcionarios) {
+
+            if (cadastrado.getId() == funcionario.getId()) {
+
                 throw new ValidacaoException(
-                        "Já existe um funcionário com esse ID."
+                        "Já existe um funcionário com o ID "
+                                + funcionario.getId() + "."
                 );
             }
         }
 
-        lista.add(item);
+        funcionarios.add(funcionario);
     }
 
     // LISTAR FUNCIONÁRIOS
     public List<Funcionario> listar() {
-        return new ArrayList<>(lista);
+        return new ArrayList<>(funcionarios);
     }
 
     // BUSCAR POR ID
     public Funcionario buscarPorId(int id)
             throws ItemNaoEncontradoException {
 
-        for (Funcionario f : lista) {
-            if (f.getId() == id) {
-                return f;
+        for (Funcionario funcionario : funcionarios) {
+
+            if (funcionario.getId() == id) {
+                return funcionario;
             }
         }
 
@@ -55,10 +61,18 @@ public class FuncionarioService {
 
         List<Funcionario> encontrados = new ArrayList<>();
 
-        for (Funcionario f : lista) {
-            if (f.getNome().toLowerCase()
-                    .contains(nome.toLowerCase())) {
-                encontrados.add(f);
+        if (nome == null || nome.trim().isEmpty()) {
+            return encontrados;
+        }
+
+        String termo = nome.trim().toLowerCase(Locale.ROOT);
+
+        for (Funcionario funcionario : funcionarios) {
+
+            if (funcionario.getNome()
+                    .toLowerCase(Locale.ROOT).contains(termo)) {
+
+                encontrados.add(funcionario);
             }
         }
 
@@ -70,19 +84,21 @@ public class FuncionarioService {
                        String email, String cargo)
             throws ItemNaoEncontradoException, ValidacaoException {
 
-        Funcionario f = buscarPorId(id);
+        Funcionario funcionario = buscarPorId(id);
 
-        f.setNome(nome);
-        f.setTelefone(telefone);
-        f.setEmail(email);
-        f.setCargo(cargo);
+        // Valida os dados antes de modificar o funcionário.
+        new Funcionario(id, nome, telefone, email, cargo);
+
+        funcionario.setNome(nome);
+        funcionario.setTelefone(telefone);
+        funcionario.setEmail(email);
+        funcionario.setCargo(cargo);
     }
 
     // ATIVAR OU INATIVAR FUNCIONÁRIO
     public void alterarStatus(int id, boolean ativo)
             throws ItemNaoEncontradoException {
 
-        Funcionario f = buscarPorId(id);
-        f.setAtivo(ativo);
+        buscarPorId(id).setAtivo(ativo);
     }
 }

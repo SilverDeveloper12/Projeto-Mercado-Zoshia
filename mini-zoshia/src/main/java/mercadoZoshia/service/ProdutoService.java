@@ -3,6 +3,7 @@ package mercadoZoshia.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import mercadoZoshia.exceptions.ItemNaoEncontradoException;
 import mercadoZoshia.exceptions.ValidacaoException;
@@ -12,16 +13,21 @@ public class ProdutoService {
 
     private final List<Produto> produtos = new ArrayList<>();
 
-    // CADASTRAR PRODUTO
+    // ADICIONAR PRODUTO
     public void adicionar(Produto produto) throws ValidacaoException {
 
         if (produto == null) {
             throw new ValidacaoException("Produto inválido.");
         }
 
-        for (Produto p : produtos) {
-            if (p.getCodigo().equalsIgnoreCase(produto.getCodigo())) {
-                throw new ValidacaoException("Já existe um produto com esse código.");
+        for (Produto cadastrado : produtos) {
+            if (cadastrado.getCodigo()
+                    .equalsIgnoreCase(produto.getCodigo())) {
+
+                throw new ValidacaoException(
+                        "Já existe um produto com o código "
+                                + produto.getCodigo() + "."
+                );
             }
         }
 
@@ -37,9 +43,14 @@ public class ProdutoService {
     public Produto buscarPorCodigo(String codigo)
             throws ItemNaoEncontradoException {
 
-        for (Produto p : produtos) {
-            if (p.getCodigo().equalsIgnoreCase(codigo)) {
-                return p;
+        if (codigo != null && !codigo.trim().isEmpty()) {
+
+            for (Produto produto : produtos) {
+                if (produto.getCodigo()
+                        .equalsIgnoreCase(codigo.trim())) {
+
+                    return produto;
+                }
             }
         }
 
@@ -53,10 +64,18 @@ public class ProdutoService {
 
         List<Produto> encontrados = new ArrayList<>();
 
-        for (Produto p : produtos) {
-            if (p.getNome().toLowerCase()
-                    .contains(nome.toLowerCase())) {
-                encontrados.add(p);
+        if (nome == null || nome.trim().isEmpty()) {
+            return encontrados;
+        }
+
+        String termo = nome.trim().toLowerCase(Locale.ROOT);
+
+        for (Produto produto : produtos) {
+
+            if (produto.getNome()
+                    .toLowerCase(Locale.ROOT).contains(termo)) {
+
+                encontrados.add(produto);
             }
         }
 
@@ -64,25 +83,34 @@ public class ProdutoService {
     }
 
     // EDITAR PRODUTO
-    public void editar(String codigo, String nome,
-                       String categoria, double custo, double venda)
+    public void editar(String codigo, String nome, String categoria,
+                       double custo, double venda)
             throws ItemNaoEncontradoException, ValidacaoException {
 
-        Produto p = buscarPorCodigo(codigo);
+        Produto produto = buscarPorCodigo(codigo);
 
-        p.setNome(nome);
-        p.setCategoria(categoria);
-        p.setPrecoCusto(custo);
-        p.setPrecoVenda(venda);
+        // Valida os novos dados antes de alterar o produto.
+        new Produto(
+                produto.getCodigo(),
+                nome,
+                categoria,
+                custo,
+                venda,
+                produto.getQuantidade()
+        );
 
-        // A quantidade em estoque não é alterada aqui.
+        produto.setNome(nome);
+        produto.setCategoria(categoria);
+        produto.setPrecoCusto(custo);
+        produto.setPrecoVenda(venda);
+
+        // A quantidade em estoque não é alterada nesta etapa.
     }
 
     // ATIVAR OU INATIVAR PRODUTO
     public void alterarStatus(String codigo, boolean ativo)
             throws ItemNaoEncontradoException {
 
-        Produto p = buscarPorCodigo(codigo);
-        p.setAtivo(ativo);
+        buscarPorCodigo(codigo).setAtivo(ativo);
     }
 }
