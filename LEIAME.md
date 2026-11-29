@@ -4,7 +4,7 @@ Sistema de mercadinho em Java, rodando no terminal, feito para a disciplina de
 Programação Orientada a Objetos. Os dados ficam em listas (ArrayList) e são
 perdidos ao fechar o programa.
 
-**Grupo:** Eryka, Eduardo, Camilinha, Gabriel e Enzo
+**Grupo:** Camila Barros, Eduardo Leite, Enzo de Oliveira, Eryka Marçal, Gabriel Ramon
 
 ## Como rodar
 
@@ -38,12 +38,12 @@ Exceções próprias (`ValidacaoException`, `EstoqueInsuficienteException`,
 
 1. **Cadastros (Eduardo):** cadastrar produto, fornecedor e funcionário; editar;
    inativar; tentar código duplicado (deve recusar).
-2. **Estoque (Camilinha):** registrar entrada; baixa manual com motivo; tentar
+2. **Estoque (Camila):** registrar entrada; baixa manual com motivo; tentar
    baixar mais que o estoque (deve bloquear); listar estoque baixo e zerado.
 3. **Vendas (Gabriel):** venda com dois produtos conferindo total, pagamento e
    troco; tentar vender mais que o estoque (deve bloquear); pagamento recusado
    sem alterar o estoque.
 4. **Financeiro (Enzo):** registrar uma despesa; ver o resumo; conferir que a
    receita da venda aparece no histórico e que o saldo está certo.
-5. **Entradas erradas (Eryka):** letras no lugar de números, códigos
+5. **Validar entradas erradas (Eryka):** letras no lugar de números, códigos
    inexistentes, valores negativos e opções inválidas em qualquer menu.
