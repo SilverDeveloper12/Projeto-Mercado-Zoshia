@@ -35,20 +35,28 @@ public class MenuFinanceiro {
             switch (opcao) {
                 case 1:
                     registrarDespesa();
+                    break;
                 case 2:
                     System.out.printf("Total de receitas: R$ %.2f%n", financeiroService.totalReceitas());
+                    break;
                 case 3:
                     System.out.printf("Total de despesas: R$ %.2f%n", financeiroService.totalDespesas());
+                    break;
                 case 4:
                     System.out.printf("Saldo: R$ %.2f%n", financeiroService.saldo());
+                    break;
                 case 5:
                     mostrarHistorico();
+                    break;
                 case 6:
                     mostrarResumo();
+                    break;
                 case 0:
                     System.out.println("Voltando ao menu principal...");
+                    break;
                 default:
                     System.out.println("Opção inválida. Tente novamente.");
+                    break;
             }
 
         } while (opcao != 0);
