@@ -1,9 +1,6 @@
 import mercadoZoshia.menu.MenuEstoque;
 import mercadoZoshia.menu.MenuFinanceiro;
-import mercadoZoshia.menu.MenuFornecedores;
-import mercadoZoshia.menu.MenuFuncionarios;
 import mercadoZoshia.menu.MenuPrincipal;
-import mercadoZoshia.menu.MenuProdutos;
 import mercadoZoshia.menu.MenuVendas;
 import mercadoZoshia.service.EstoqueService;
 import mercadoZoshia.service.FinanceiroService;
