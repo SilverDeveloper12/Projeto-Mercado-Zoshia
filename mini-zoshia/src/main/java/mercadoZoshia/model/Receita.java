@@ -6,8 +6,14 @@ public class Receita extends Movimentacao {
         super(descricao, valor);
     }
 
+    // Receita é dinheiro que entra;
     @Override
     public double getValorComSinal() {
-        throw new UnsupportedOperationException();
+        return getValor();
     }
+    @Override
+    public String toString() {
+        return String.format("[RECEITA] %s | %s | + R$ %.2f", getData(), getDescricao(), getValor());
+    }
+
 }
